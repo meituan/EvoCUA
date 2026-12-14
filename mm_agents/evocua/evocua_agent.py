@@ -387,10 +387,8 @@ Previous actions:
                     elif action == "type":
                         text = args.get("text", "")
                         
-                        try:
-                            text = text.encode('latin-1', 'backslashreplace').decode('unicode_escape')
-                        except Exception as e:
-                            logger.error(f"Failed to unescape text: {e}")
+                        # json.loads already decoded JSON escapes. Preserve
+                        # literal backslashes in paths and other typed text.
 
                         logger.info(f"Pyautogui code[before rewrite]: {text}")
                         
